@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 仅用于本地预览 / 截图：模拟弹窗盖在 B 站页面上的效果 -->
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>limit modal preview</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f5f6f8;
+        font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      .fake {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 36px 24px;
+      }
+      .bar {
+        height: 14px;
+        border-radius: 7px;
+        background: #e6e9ef;
+        margin: 12px 0;
+      }
+      .bar.w60 {
+        width: 60%;
+      }
+      .bar.w40 {
+        width: 40%;
+      }
+      .player {
+        height: 300px;
+        border-radius: 12px;
+        background: #dfe3ea;
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="fake">
+      <div class="bar w40"></div>
+      <div class="bar w60"></div>
+      <div class="player"></div>
+    </div>
+
+    <script src="../limit-modal.js"></script>
+    <script>
+      window.__confirmed = false;
+      window.__biliLimitModal.show({
+        todayMs: 40 * 60 * 1000,
+        limitMs: 40 * 60 * 1000,
+        onConfirm: () => {
+          window.__confirmed = true;
+        }
+      });
+    </script>
+  </body>
+</html>
